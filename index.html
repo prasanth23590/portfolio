@@ -5,10 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Prasanth Padmanabhan Menon, Product Manager and Agent Builder</title>
   <meta name="description" content="Product manager with 14 years in enterprise software. I write the AI agents that do my product work." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet" />
+  <link rel="preload" href="portrait.webp" as="image" fetchpriority="high" />
+  <link rel="preload" href="inter-tight.woff2" as="font" type="font/woff2" crossorigin />
   <style>
+    @font-face { font-family: 'Inter Tight'; font-weight: 400 600; font-display: swap; src: url(inter-tight.woff2) format('woff2'); }
+    @font-face { font-family: 'JetBrains Mono'; font-weight: 400; font-display: swap; src: url(jetbrains-mono.woff2) format('woff2'); }
+
     :root {
       --light: #E3E3E1;
       --light-line: #C4C4C2;
@@ -64,7 +66,6 @@
     .photo {
       position: absolute; left: 50%; bottom: 0; transform: translateX(-50%);
       height: min(72%, 44vw); width: auto; display: block;
-      filter: grayscale(1) contrast(1.2) brightness(1.02);
     }
     .name {
       position: absolute; left: -0.04em; right: 0; top: 60%; transform: translateY(-50%);
@@ -83,13 +84,15 @@
     .social a { text-decoration: none; border-bottom: 1px solid var(--dark); }
 
     @media (prefers-reduced-motion: no-preference) {
-      .name span { animation: rise 0.9s cubic-bezier(.2,.7,.2,1) both; }
-      .name span:nth-child(2) { animation-delay: 0.08s; }
-      .photo { animation: fade 1.2s ease both; }
-      .role, .social { animation: fade 0.8s ease 0.5s both; }
+      .name span { animation: rise 0.5s cubic-bezier(.2,.7,.2,1) both; }
     }
-    @keyframes rise { from { opacity: 0; transform: translateY(0.25em); } }
-    @keyframes fade { from { opacity: 0; } }
+    @keyframes rise { from { transform: translateY(0.12em); } }
+
+    /* ── Glass pane (hero and sign-off) ── */
+    .grain { position: absolute; inset: 0; opacity: 0; transition: opacity 1.2s; pointer-events: none; }
+    .grain.on { opacity: 1; }
+    .glass { position: absolute; inset: 0; z-index: 2; pointer-events: none; clip-path: inset(0 100% 0 0); }
+    .role, .social { z-index: 3; }
 
     /* ── Statement ── */
     .state { position: relative; overflow: hidden; padding: 140px 0 160px; }
@@ -202,6 +205,8 @@
       margin-top: 100px; font-size: 15.6vw; line-height: 0.78; font-weight: 500; letter-spacing: -0.055em;
       white-space: nowrap; margin-left: -0.04em; user-select: none;
     }
+    .sign { position: relative; padding: 0.12em 0 0.1em; margin-top: calc(100px - 0.12em); }
+    .sign .glass { left: 0.04em; }
     footer { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 24px 0 28px; font-size: 15px; color: var(--grey-on-light); }
 
     /* ── Responsive ── */
@@ -245,7 +250,7 @@
     <a href="#education">Education</a>
     <a href="#contact">Contact</a>
   </nav>
-  <img class="photo" src="photo-cutout.webp" width="622" height="907" alt="Portrait of Prasanth Padmanabhan Menon" />
+  <img class="photo" src="portrait.webp" fetchpriority="high" width="622" height="907" alt="Portrait of Prasanth Padmanabhan Menon" />
   <h1 class="name" id="top"><span>Prasanth</span> <span>Menon</span></h1>
   <ul class="social">
     <li><a href="https://www.linkedin.com/in/prasanth-padmanabhan-menon" target="_blank" rel="noopener">LinkedIn</a></li>
@@ -451,5 +456,6 @@
   </section>
 
 </main>
+<script>addEventListener("load",()=>import("./glass.js").catch(()=>{}))</script>
 </body>
 </html>
